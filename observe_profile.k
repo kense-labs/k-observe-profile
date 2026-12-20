@@ -1,7 +1,7 @@
 namespace observe_profile;
 
 import std;
-import .internal.core;
+import .internal.observe_profile_core;
 
 struct Profiler {
     cap:             i64     = 8,
@@ -30,7 +30,7 @@ fn capture_profile(prof: Profiler&, frame_id: i64, weight: i64) -> SampleOut {
     if prof.cap <= 0 || prof.cap > 16 || frame_id <= 0 || weight <= 0 {
         return SampleOut { ok: false, rc: 1, .. };
     }
-    let pos = core::find_frame(prof.frame_ids[..], prof.slots_used, frame_id);
+    let pos = observe_profile_core::find_frame(prof.frame_ids[..], prof.slots_used, frame_id);
     if pos >= 0 {
         prof.counts[pos] += weight;
         prof.total_samples += weight;
